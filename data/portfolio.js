@@ -139,6 +139,10 @@ export const projects = [
       },
     ],
     tech: ["Luau", "Roblox Studio", "Rojo", "Wally", "Knit", "Roact", "Rodux"],
+    links: {
+      play: "https://www.roblox.com/games/120423361557357/Parkour-Hunter",
+      video: "/assets/projects/parkour-hunter-demo.mp4",
+    },
     accent: "var(--amber)",
   },
   {
