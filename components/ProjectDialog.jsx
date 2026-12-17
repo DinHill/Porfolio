@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { FaGithub, FaYoutube } from "react-icons/fa";
+import { FaFileAlt, FaGithub, FaYoutube } from "react-icons/fa";
+import { SiGoogledocs, SiGooglesheets, SiItchdotio } from "react-icons/si";
 import { projectKinds } from "@/data/portfolio";
 import ConfidentialNote from "./ConfidentialNote";
 import { PxIcon } from "./Pixel";
@@ -11,6 +12,16 @@ import { PxIcon } from "./Pixel";
 const youtubeEmbed = (url) => {
   const match = url?.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([\w-]{6,})/);
   return match ? `https://www.youtube-nocookie.com/embed/${match[1]}` : null;
+};
+
+// A video file hosted with the site, e.g. "/assets/projects/game-trailer.mp4"
+const isVideoFile = (url) => /\.(mp4|webm)$/i.test(url ?? "");
+
+// Icon for a design document link, picked from its URL
+const docIcon = (href) => {
+  if (href.includes("docs.google.com/spreadsheets")) return SiGooglesheets;
+  if (href.includes("docs.google.com/document")) return SiGoogledocs;
+  return FaFileAlt;
 };
 
 const ProjectDialog = ({ project, onClose, onPrev, onNext }) => {
@@ -25,6 +36,8 @@ const ProjectDialog = ({ project, onClose, onPrev, onNext }) => {
 
   const links = project?.links ?? {};
   const embed = youtubeEmbed(links.video);
+  const videoFile = isVideoFile(links.video) ? links.video : null;
+  const playsOnItch = links.play?.includes("itch.io");
   const meta = project
     ? [projectKinds[project.kind], project.company, project.year, project.teamSize && `Team of ${project.teamSize}`, project.engine]
         .filter(Boolean)
@@ -51,7 +64,19 @@ const ProjectDialog = ({ project, onClose, onPrev, onNext }) => {
             </button>
           </header>
 
-          {embed ? (
+          {videoFile ? (
+            <div className="pdialog__media">
+              <video
+                key={videoFile}
+                src={videoFile}
+                poster={project.image}
+                controls
+                playsInline
+                preload="none"
+                aria-label={`${project.title} trailer`}
+              />
+            </div>
+          ) : embed ? (
             <div className="pdialog__media">
               <iframe
                 src={embed}
@@ -101,11 +126,11 @@ const ProjectDialog = ({ project, onClose, onPrev, onNext }) => {
             <div className="pdialog__links">
               {links.play && (
                 <a className="btn btn--primary btn--sm" href={links.play} target="_blank" rel="noopener noreferrer">
-                  <PxIcon name="play" />
-                  <span>Play</span>
+                  {playsOnItch ? <SiItchdotio aria-hidden="true" /> : <PxIcon name="play" />}
+                  <span>{playsOnItch ? "Play on itch.io" : "Play"}</span>
                 </a>
               )}
-              {links.video && !embed && (
+              {links.video && !embed && !videoFile && (
                 <a className="btn btn--ghost btn--sm" href={links.video} target="_blank" rel="noopener noreferrer">
                   <FaYoutube aria-hidden="true" />
                   <span>Video</span>
@@ -117,6 +142,15 @@ const ProjectDialog = ({ project, onClose, onPrev, onNext }) => {
                   <span>GitHub</span>
                 </a>
               )}
+              {project.documents?.map(({ label, href }) => {
+                const Icon = docIcon(href);
+                return (
+                  <a key={href} className="btn btn--ghost btn--sm" href={href} target="_blank" rel="noopener noreferrer">
+                    <Icon aria-hidden="true" />
+                    <span>{label}</span>
+                  </a>
+                );
+              })}
             </div>
           </div>
 

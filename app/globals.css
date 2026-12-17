@@ -1363,6 +1363,7 @@ main, .footer { position: relative; z-index: 1; }
 }
 .pdialog__media img { object-fit: cover; }
 .pdialog__media iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.pdialog__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
 .pdialog__body { display: grid; gap: 16px; }
 .pdialog__body p { margin: 0; }
 .pdialog__hook { color: var(--ink); font-size: 18px; font-weight: 500; line-height: 1.5; }

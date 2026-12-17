@@ -80,7 +80,7 @@ const Work = () => {
     <section className="section section--alt" id="work" aria-label="Selected work">
       <div className="wrap">
         <SectionHead num="01" eyebrow="Selected work" title="Made to play." muted="Pick a level.">
-          Live Roblox games and Unreal Engine 5 work I&apos;ve contributed to. Open any project to see what it&apos;s
+          Live Roblox games, my own Unity game and Unreal Engine 5 work. Open any project to see what it&apos;s
           about — and my part in it.
         </SectionHead>
 

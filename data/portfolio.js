@@ -18,7 +18,7 @@ export const profile = {
   cvFileName: "NguyenDinhHieu_CV.pdf",
   avatar: "/assets/avatar.png",
   // Engines / main tools shown under the hero
-  engines: ["Roblox Studio", "Unreal Engine 5", "Luau", "C++"],
+  engines: ["Roblox Studio", "Unity", "Unreal Engine 5", "Luau", "C#", "C++"],
   // The four "skills" in the Studio window hotbar
   hotbar: ["Luau", "C++", "Knit", "Roact"],
   // Short tags shown in About: what you focus on as a developer
@@ -44,8 +44,103 @@ export const navLinks = [
 // kind:   "commercial" | "freelance" | "personal" | "game-jam" | "university"   (used for the filters)
 // engine: "Roblox" | "Unity" | "Unreal Engine" | ...              (used for the filters)
 // Only `title`, `kind`, `engine` and `hook` are required; everything else is optional.
-// Images go in /public/assets/projects/. `video` can be a YouTube link.
+// Images go in /public/assets/projects/. `video` can be a YouTube link or a video file in /public (shown in the case study).
+// `documents` (optional): [{ label, href }] links such as a design doc or balance sheet.
 export const projects = [
+  {
+    title: "Hordebreak",
+    kind: "personal",
+    engine: "Unity",
+    year: "2026",
+    genre: "Roguelite",
+    status: "Free demo",
+    hook: "Your weapons fire on their own. Kite the horde, level up and survive ten minutes until dawn — then break it.",
+    context:
+      "A survivor-like roguelite I designed and built on my own in Unity 6, from the first prototype to a free web demo on itch.io. Five stages, four heroes and a run that gets darker as the night goes on.",
+    role: "Solo developer · design & programming",
+    involvement: "Solo project · 71 commits · 12/2026",
+    contributions: [
+      {
+        title: "Game design",
+        text: "Wrote the full game design document and a balance sheet that holds every number in the game — weapons, enemies, waves, the XP curve, heroes and the meta shop — then tuned the game from run logs.",
+      },
+      {
+        title: "Core loop & build",
+        text: "Auto-firing weapons with levels and evolutions (10 weapons, 10 passives, 10 evolutions), level-up cards with reroll, skip and banish, five stages with their own enemies, terrain hazards and bosses.",
+      },
+      {
+        title: "Signature systems",
+        text: "Break the horde (fill a meter with kills, then release a shockwave and slow time), five weathers that change how a run plays, graveyard keepers that offer curse-for-reward trials, and an endless mode after dawn.",
+      },
+      {
+        title: "Performance",
+        text: "Up to 600 enemies at once: enemies, projectiles and gems are pooled plain objects moved in one loop each, found through a spatial hash grid and drawn with GPU instancing — nothing is instantiated mid-run.",
+      },
+      {
+        title: "Architecture & testing",
+        text: "A service framework started by one bootstrapper, every gameplay number in ScriptableObjects, and game rules in plain C# covered by 460+ EditMode tests.",
+      },
+      {
+        title: "Polish & shipping",
+        text: "A meta shop, layered music, options with key and gamepad rebinding and accessibility settings, and a GitHub Actions pipeline that tests, builds and deploys the web version to itch.io.",
+      },
+    ],
+    tech: ["C#", "Unity 6", "URP", "GitHub Actions", "Claude Code"],
+    image: "/assets/projects/hordebreak.png",
+    links: {
+      play: "https://dinhill.itch.io/hordebreak",
+      video: "/assets/projects/hordebreak-trailer.mp4",
+      github: "https://github.com/DinHill/Hordebreak",
+    },
+    // Design documents shown as buttons in the case study
+    documents: [
+      { label: "Game design doc", href: "https://docs.google.com/document/d/1XEPlnc1IoHFYeDn8cclEmn-GYH8IsHmqqR3IhiObBDU/edit" },
+      { label: "Balance sheet", href: "https://docs.google.com/spreadsheets/d/15_jbO8UcQZOG3miYOYPMthkAiYSfrZUUeTGNlcbmZ0w/edit" },
+    ],
+    accent: "var(--violet)",
+  },
+  {
+    title: "Parkour Hunter",
+    kind: "commercial",
+    company: "RIVRS",
+    engine: "Roblox",
+    year: "2026",
+    genre: "Action RPG",
+    status: "In development",
+    hook: "Wall-run, grapple and zipline across a lava canyon, hunt giant monsters, and forge their parts into new gear.",
+    context:
+      "A co-op Roblox monster-hunting game: players work through parkour-heavy maps full of mobs to reach and fight a boss, then craft weapons and armour from what they hunt.",
+    role: "Gameplay & UI programmer",
+    involvement: "163 commits · 09/2026 – 12/2026",
+    contributions: [
+      {
+        title: "Onboarding tutorial",
+        text: "Built the first-time tutorial as a climb up a lava canyon: steps that unlock movement moves one at a time, a guide NPC who demonstrates each move and reacts to what the player does, torch checkpoints, extra help after repeated falls, and button prompts for PC and mobile.",
+      },
+      {
+        title: "Cutscenes",
+        text: "Scripted the tutorial's opening and ending — a giant worm chase with a slow-motion cliff leap, and a zipline ride cut short by a flying boss — with camera work, music cues and ambience.",
+      },
+      {
+        title: "Character & inventory UI",
+        text: "Character window with a 3D character preview, equipment slots, set bonuses, gear score, weapon, pet and ability pickers, an inventory tab and a full stats screen, with text that scales for PC and mobile.",
+      },
+      {
+        title: "Blacksmith & crafting",
+        text: "Craft, Upgrade, Reforge, Repair and Dismantle tabs, animated craft reveals with sound, and boss gear that unlocks once the player first meets that boss.",
+      },
+      {
+        title: "Lobby lessons & quests",
+        text: "Short lessons after a quest's first clear that point to the right NPC and button, new timed quests, a redesigned quest board with matchmaking, and a stat bonus for playing with Roblox friends.",
+      },
+      {
+        title: "Systems & HUD",
+        text: "Chest, pet and inventory systems, a party HUD with heal feedback, a reworked mobile button layout, and a move to a single in-game currency.",
+      },
+    ],
+    tech: ["Luau", "Roblox Studio", "Rojo", "Wally", "Knit", "Roact", "Rodux"],
+    accent: "var(--amber)",
+  },
   {
     title: "99 Waves in Bermuda",
     kind: "commercial",
@@ -273,7 +368,7 @@ export const experience = [
           },
         ],
         tools: ["Roblox Studio", "Luau", "Claude"],
-        projects: ["99 Waves in Bermuda", "Animal Petting", "Dungeons Incremental 2"],
+        projects: ["Parkour Hunter", "99 Waves in Bermuda", "Animal Petting", "Dungeons Incremental 2"],
       },
       {
         title: "Game Programmer Intern",
@@ -336,13 +431,13 @@ export const skillGroups = [
     name: "Engines",
     summary: "Where I build, test and ship games.",
     color: "var(--amber)",
-    items: ["Roblox Studio", "Unreal Engine 5"],
+    items: ["Roblox Studio", "Unity", "Unreal Engine 5"],
   },
   {
     name: "Languages",
-    summary: "Luau day to day, plus C++ and Python from Unreal Engine work.",
+    summary: "Luau day to day, C# for Unity, plus C++ and Python from Unreal Engine work.",
     color: "var(--violet)",
-    items: ["Luau", "C++", "Python"],
+    items: ["Luau", "C#", "C++", "Python"],
   },
   {
     name: "Roblox frameworks",
@@ -365,6 +460,7 @@ export const marquee = [
   "LiveOps",
   "Luau",
   "Roblox Studio",
+  "Unity",
   "Unreal Engine 5",
   "C++",
   "Problem Solving",
